@@ -8,50 +8,127 @@
                 font-family: Verdana, Geneva, Tahoma, sans-serif;
             }
             @font-face {
-                font-family: "AveloNeueIdiolect";
-                src: url("avelo.ttf") format("truetype");
+                font-family: "Avelo Neue";
+                src: url("Avelo Neue.ttf") format("truetype");
+            }
+            @font-face {
+                font-family: "Seida Mono";
+                src: url("Seida Mono.ttf") format("truetype");
             }
             #to {
-                font-family: AveloNeueIdiolect;
-                font-size: 2.5em;
-                padding-top: 2.5em;
-                padding-left: 2.5em;
                 max-height: 60vh;
                 overflow: scroll;
                 max-width: 90vw;
+                padding-top: 50px;
+                padding-left: 50px;
+            }
+            ul:has(#seida:checked) ~ #to {
+                font-family: Seida Mono, monospace;
+                font-size: 1.5em;
+            }
+            ul:has(#avelo-neue:checked) ~ #to {
+                font-family: Avelo Neue, sans-serif;
+                font-size: 2.5em;
+            }
+            sup, sub {
+                font-size: 50%;
             }
         </style>
     </head>
     <body>
         <h1>Idiolect</h1>
-        <textarea id="ta" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false">:f f <- n
+        <p>Font</p>
+        <ul>
+            <li><label><input id="seida" type="radio" name="font" value="Seida" checked> Seida Mono</label></li>
+            <li><label><input id="avelo-neue" type="radio" name="font" value="Avelo Neue"> Avelo Neue</label></li>
+        </ul>
+        <label>
+            <p>Program (ASCII)</p>
+        <textarea id="ta" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" rows="10" cols="100">== __ Truth __ machine __ ==
+-? <-
+|:> .i i:> <- 1
+\|> |<- 0
+
+== __ A+B __ problem __ ==
+a <-
+b <-
+|<- a + b
+
+== __ FizzBuzz __ ==
+1 => i
+.i
+\:> -? i %% 3
+._ |:> <- `{Fizz`}
+._ ||v <----
+._ -? i %% 5
+._ |:> <- `{Buzz`}
+._ |.> o/
+._ \|> <- i
+.- <r
+
+== __ Kolakoski __ sequence __ ==
+~ ||| ~> t -v] ^< 2
+<- [ 1 , 1 ] ^mu
+-* t ~> [ s , e ] ^mu <= 1
+.i
+\:> e ^* ^v < 1 <-> 2 > => E
+._ -? s ^* = 1
+._ |:> E -v] t
+._ \|> E .2 -v] t
+._ e + s ^* (>)
+._ <- s ^*
+.- s + 1 (>)
+</pre>
+
+== __ Encoding __ Miscellanium __ 2's __ cipher __ ==
+:f f <- n
 \:> -? n < 10
 ._ |:> |<- n
 .- \|> |<- `{(`} .. n .. `{)`}
 
 ~ ||| ~> s <-
 ~ <> ~> l -,*> o <~ ~ |||
-l ^mu <~ ^{ ... ^} ~ <>
+l ^mu <~ ^. ~ <>
 inf> ..> s ^# |-> c <~ -* s
 \:> c ^* ^v l => p
 ._ -? p
 ._ |:> -> f <- p ^#
 ._ |_ p ^mu <x-
-._ \|> c ^* ^v l <- < >
+._ \|> c ^* ^v l <- << >>
 .- .- -> f <- l ^#
--> `{#`} .. ( f <- o ^mu )</textarea>
+-> `{#`} .. ( f <- o ^mu )
+</pre>
+
+== __ Numring __ interpreter __ ==
+1 => i
+4 ||| ~> d -v] ^< [ 2 , 2 , 1 , 1 ] ^mu
+n <-
+.i
+\:> -? i = d _{ 2 _}
+._ \:> d _{ 2 _} => d _{ 4 _}
+._ ._ d _{ [ 2 , 3 ] ^mu _} + 1 (>)
+._ .- d _{ 1 _} + 1 (>)
+._ i + 1 (>)
+._ -? n = d _{ 3 _}
+._ |:> |<- d _{ 4 _}
+._ ||v
+._ -? n = i
+.- \:> |<- n + 1
+</textarea>
+        </label>
+        <p>Program (PUA)</p>
         <div id="to"></div>
         <script>
             const substitutions = [
-                "^{", "^}", "_{", "_}", "^*", "^#", "^mu", "","","","","","","","","",
+                "^{", "^}", "_{", "_}", "^*", "^#", "^mu", "^f","^<","^.","","","","","","",
                 "->", "-^", "<-", "-v", "=>", "=^", "<=", "=v", "~>", "~^", "<~", "~v", "~~>", "~~^", "<~~", "~~v",
                 "..>", "..^", "<..", "..v", "-->", "--^", "<--", "--v", "->|", "-^|", "|<-", "-v|", "-x>", "-x^", "<x-", "-xv",
-                "-v]", "-^]", "[v-", "[^-", "<>", "^v", "(>)", "inf>", "-*", "=*", "<->", "|->", "","","","",
+                "-v]", "-^]", "[v-", "[^-", "<>", "^v", "(>)", "inf>", "-*", "=*", "<->", "|->", "<<", ">>", "","",
                 "-,>", "-,^", "<,-", "-,v", "-,*>", "", "<*,-", "", "-,#>", "", "<#,-", "", "","","","",
                 "\\>", "\\:>", "\\|>", "\\.>", "|>", "|:>", "||>", "|.>", "|v", "|:v", "||v", "|.v", "i>", "i:>", "i|>", "i.>",
                 "|_", "|-", "._", ".-", "__", "`{", "`}", "<----", "<r", "","","","","","","",
-                ".mu", ".fold", ".2", "..", ":f", "-?", ".i", "","","","","","","","","",
-                "o/", ".t", ".f", ".?", "|||", "","","","","","","","","","","",
+                ".mu", ".f", ".2", "..", ":f", "-?", ".i", "","","","","","","","","",
+                "o/", "4t", "4f", "4?", "|||", "","","","","","","","","","","",
                 "%%"
             ]
             const ta = document.getElementById("ta");
@@ -64,7 +141,7 @@ inf> ..> s ^# |-> c <~ -* s
                 to.innerHTML = "";
                 while (i < value.length) {
                     const portion = instring ? value.slice(i, i+1) : value.slice(i).match(/^[^ \n]+/)?.[0];
-                    const wsportion = value.slice(i).match(/^[ \n]+/)?.[0];
+                    const wsportion = value.slice(i).match(/^ +/)?.[0];
                     if (value.slice(i, i+1) == "\n") {
                         elem.append(document.createElement("br"));
                         i = i + 1;
