@@ -1,5 +1,5 @@
 const substitutions = [
-    "^{", "^}", "_{", "_}", "^*", "^#", "^mu", "^f","^<","^.","","","","","","",
+    "^{", "^}", "_{", "_}", "^*", "^#", "^mu", "^f", "^<", "^.", "","","","","","",
     "->", "-^", "<-", "-v", "=>", "=^", "<=", "=v", "~>", "~^", "<~", "~v", "~~>", "~~^", "<~~", "~~v",
     "..>", "..^", "<..", "..v", "-->", "--^", "<--", "--v", "->|", "-^|", "|<-", "-v|", "-x>", "-x^", "<x-", "-xv",
     "-v]", "-^]", "[v-", "[^-", "<>", "^v", "(>)", "inf>", "-*", "=*", "<->", "|->", "<<", ">>", "","",
@@ -8,8 +8,14 @@ const substitutions = [
     "|_", "|-", "._", ".-", "__", "`{", "`}", "<----", "<r", "","","","","","","",
     ".mu", ".f", ".2", "..", ":f", "-?", ".i", "","","","","","","","","",
     "o/", "4t", "4f", "4?", "|||", "","","","","","","","","","","",
-    "%%"
+    "%%", "%z", "","","","","","","","","","","","","","",
+    "?^", "?-^", "?v", "?-v", "?x", "?-x"
 ]
+const shortcuts = {
+    "=/": "≠",
+    "<_": "≤",
+    ">_", "≥"
+}
 const ta = document.getElementById("ta");
 const to = document.getElementById("to");
 function parsey() {
@@ -54,6 +60,9 @@ function parsey() {
         } else if (substitutions.indexOf(portion) !== -1) {
             elem.append(String.fromCharCode(substitutions.indexOf(portion) + 0xEB00));
             i = i + portion.length;
+        } else if (shortcuts[portion]) {
+            elem.append(shortcuts[portion]);
+            i = i + portion.length;
         } else if (wsportion) {
             i = i + wsportion.length;
         } else {
@@ -61,6 +70,7 @@ function parsey() {
             i = i + (portion || " ").length;
         }
     }
+    to.normalize();
 }
 ta.addEventListener("input", parsey);
 parsey();
