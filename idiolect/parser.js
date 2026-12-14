@@ -14,7 +14,7 @@ const substitutions = [
 const shortcuts = {
     "=/": "≠",
     "<_": "≤",
-    ">_", "≥"
+    ">_": "≥"
 }
 const ta = document.getElementById("ta");
 const to = document.getElementById("to");
